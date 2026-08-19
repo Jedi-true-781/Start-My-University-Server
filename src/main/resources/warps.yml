@@ -1,0 +1,5 @@
+# ============================================================
+#  ServerPlugin Warps
+#  Populated at runtime via /setwarp. This file ships empty.
+# ============================================================
+warps: {}

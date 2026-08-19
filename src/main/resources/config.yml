@@ -1,0 +1,77 @@
+# ============================================================
+#  ServerPlugin Configuration
+#  Minecraft 1.12.2 - Spigot/Bukkit
+# ============================================================
+
+server:
+  name: "My University Server"
+  motd: "&aWelcome to My University Server &7- &f1.12.2"
+  port: 25565
+  difficulty: NORMAL          # PEACEFUL, EASY, NORMAL, HARD
+  gamemode: SURVIVAL          # SURVIVAL, CREATIVE, ADVENTURE, SPECTATOR
+  max-players: 20
+  pvp-enabled: true
+  spawn-protection-radius: 16
+  view-distance: 10
+  whitelist-enabled: false
+  online-mode: true
+
+chat:
+  format: "&7[&f{world}&7] &r{prefix}{player}&r&7: &f{message}"
+  color-codes-enabled: true
+  spam-prevention:
+    enabled: true
+    max-messages-per-10-seconds: 5
+    duplicate-message-block-seconds: 5
+  join-message: "&a+ &7{player} &ajoined the server"
+  quit-message: "&c- &7{player} &cleft the server"
+
+teleport:
+  request-timeout-seconds: 60
+  warmup-seconds: 3
+  cancel-on-move: true
+  cancel-on-damage: true
+  cooldown-seconds: 30
+  safe-teleport-checks: true
+
+world:
+  weather-enabled: true
+  hostile-spawning-enabled: true
+  world-border-radius: 10000
+
+homes:
+  max-homes-default: 3
+  max-homes-vip: 10
+
+economy:
+  enabled: true
+  starting-balance: 100.0
+  currency-symbol: "$"
+  currency-name-singular: "Coin"
+  currency-name-plural: "Coins"
+
+moderation:
+  mute-default-duration-minutes: 60
+  ban-message: "&cYou have been banned from this server.\n&7Reason: &f{reason}"
+  kick-message: "&cYou have been kicked from this server.\n&7Reason: &f{reason}"
+
+storage:
+  # Storage backend for player/economy data: FILE or MYSQL
+  type: FILE
+  mysql:
+    host: localhost
+    port: 3306
+    database: serverplugin
+    username: root
+    password: ""
+    use-ssl: false
+
+logging:
+  log-commands: true
+  log-player-actions: true
+  log-teleports: true
+
+performance:
+  async-saves: true
+  autosave-interval-minutes: 5
+  tps-warning-threshold: 18.0

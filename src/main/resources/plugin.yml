@@ -1,0 +1,197 @@
+name: ServerPlugin
+main: com.server.ServerPlugin
+version: '${project.version}'
+api-version: 1.12
+author: ServerTeam
+description: Core server framework - player management, teleportation, homes, warps, moderation, economy and more.
+load: POSTWORLD
+
+commands:
+  tpa:
+    description: Request to teleport to a player
+    usage: /tpa <player>
+    permission: serverplugin.tpa
+  tpaccept:
+    description: Accept a pending teleport request
+    usage: /tpaccept
+    permission: serverplugin.tpa
+  tpdeny:
+    description: Deny a pending teleport request
+    usage: /tpdeny
+    permission: serverplugin.tpa
+  home:
+    description: Teleport to one of your homes
+    usage: /home [name]
+    permission: serverplugin.home
+  sethome:
+    description: Set a home at your current location
+    usage: /sethome [name]
+    permission: serverplugin.sethome
+  delhome:
+    description: Delete a home
+    usage: /delhome <name>
+    permission: serverplugin.sethome
+  warp:
+    description: Teleport to a warp point
+    usage: /warp <name>
+    permission: serverplugin.warp
+  setwarp:
+    description: Create a warp point at your current location
+    usage: /setwarp <name>
+    permission: serverplugin.setwarp
+  delwarp:
+    description: Delete a warp point
+    usage: /delwarp <name>
+    permission: serverplugin.setwarp
+  warps:
+    description: List all available warps
+    usage: /warps
+    permission: serverplugin.warp
+  ban:
+    description: Ban a player from the server
+    usage: /ban <player> [reason]
+    permission: serverplugin.ban
+  unban:
+    description: Unban a player
+    usage: /unban <player>
+    permission: serverplugin.ban
+  kick:
+    description: Kick a player from the server
+    usage: /kick <player> [reason]
+    permission: serverplugin.kick
+  mute:
+    description: Mute a player's chat
+    usage: /mute <player> [duration] [reason]
+    permission: serverplugin.mute
+  unmute:
+    description: Unmute a player
+    usage: /unmute <player>
+    permission: serverplugin.mute
+  broadcast:
+    description: Broadcast a message to the whole server
+    usage: /broadcast <message>
+    permission: serverplugin.broadcast
+  serverreload:
+    description: Reload plugin configuration without restarting
+    usage: /serverreload
+    permission: serverplugin.reload
+  msg:
+    description: Send a private message to a player
+    usage: /msg <player> <message>
+    permission: serverplugin.msg
+    aliases: [tell, w]
+  balance:
+    description: Check your or another player's balance
+    usage: /balance [player]
+    permission: serverplugin.economy
+    aliases: [bal]
+  pay:
+    description: Pay another player from your balance
+    usage: /pay <player> <amount>
+    permission: serverplugin.economy.pay
+  eco:
+    description: Administrate the server economy
+    usage: /eco <give|take|set> <player> <amount>
+    permission: serverplugin.economy.admin
+  spawn:
+    description: Teleport to the world spawn
+    usage: /spawn
+    permission: serverplugin.spawn
+  setspawn:
+    description: Set the world spawn to your current location
+    usage: /setspawn
+    permission: serverplugin.setspawn
+
+permissions:
+  serverplugin.*:
+    description: Grants access to all ServerPlugin features
+    default: op
+    children:
+      serverplugin.admin: true
+      serverplugin.tpa: true
+      serverplugin.home: true
+      serverplugin.sethome: true
+      serverplugin.warp: true
+      serverplugin.setwarp: true
+      serverplugin.msg: true
+      serverplugin.economy: true
+      serverplugin.spawn: true
+  serverplugin.admin:
+    description: Grants access to all moderation and admin commands
+    default: op
+    children:
+      serverplugin.ban: true
+      serverplugin.kick: true
+      serverplugin.mute: true
+      serverplugin.broadcast: true
+      serverplugin.reload: true
+      serverplugin.setwarp: true
+      serverplugin.setspawn: true
+      serverplugin.economy.admin: true
+      serverplugin.bypass.cooldown: true
+  serverplugin.tpa:
+    description: Allows sending and managing teleport requests
+    default: true
+  serverplugin.home:
+    description: Allows teleporting to homes
+    default: true
+  serverplugin.sethome:
+    description: Allows setting and deleting homes
+    default: true
+  serverplugin.warp:
+    description: Allows teleporting to warps
+    default: true
+  serverplugin.setwarp:
+    description: Allows creating and deleting warps
+    default: op
+  serverplugin.ban:
+    description: Allows banning and unbanning players
+    default: op
+  serverplugin.kick:
+    description: Allows kicking players
+    default: op
+  serverplugin.mute:
+    description: Allows muting and unmuting players
+    default: op
+  serverplugin.broadcast:
+    description: Allows broadcasting server-wide announcements
+    default: op
+  serverplugin.reload:
+    description: Allows reloading plugin configuration
+    default: op
+  serverplugin.msg:
+    description: Allows sending private messages
+    default: true
+  serverplugin.economy:
+    description: Allows checking balances
+    default: true
+  serverplugin.economy.pay:
+    description: Allows paying other players
+    default: true
+  serverplugin.economy.admin:
+    description: Allows administrating the economy
+    default: op
+  serverplugin.spawn:
+    description: Allows teleporting to spawn
+    default: true
+  serverplugin.setspawn:
+    description: Allows setting the world spawn
+    default: op
+  serverplugin.bypass.cooldown:
+    description: Bypasses teleport cooldowns and delays
+    default: op
+  serverplugin.bypass.spawnprotection:
+    description: Bypasses the world spawn protection radius
+    default: op
+  serverplugin.bypass.spam:
+    description: Bypasses chat spam prevention
+    default: op
+  serverplugin.bypass.pvp:
+    description: Bypasses the server PvP toggle
+    default: op
+  serverplugin.chat.color:
+    description: Allows using '&' color codes in chat
+    default: true
+  serverplugin.home.vip:
+    description: Grants the VIP home limit instead of the default
+    default: false
