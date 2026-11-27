@@ -1,0 +1,30 @@
+# ============================================================
+#  CustomSMPCore - teleportation.yml
+#  Shared settings for every teleport feature: homes, warps (Phase 8),
+#  spawn/hub/lobby/smp/back/rtp, and later clan homes. Having one shared
+#  engine means changing these numbers here changes the behavior
+#  everywhere at once, consistently.
+# ============================================================
+
+# How many seconds a player must stand still (and not take damage)
+# before a teleport completes. 0 disables the countdown entirely.
+countdown-seconds: 5
+
+# Cancel an in-progress teleport countdown if the player moves.
+cancel-on-move: true
+
+# Cancel an in-progress teleport countdown if the player takes any damage.
+cancel-on-damage: true
+
+# How many seconds after being hit by another player a player is
+# considered "in combat" and blocked from using any teleport command
+# (home, warp, spawn, hub, rtp, back, clan home). 0 disables this check.
+combat-tag-seconds: 15
+
+random-teleport:
+  # /rtp picks a random X/Z within this many blocks of the world spawn,
+  # then looks for a safe Y to land on.
+  radius-blocks: 5000
+  # How many random spots to try before giving up and telling the
+  # player to try again.
+  max-attempts: 20

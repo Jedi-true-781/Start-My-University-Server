@@ -1,0 +1,11 @@
+# ============================================================
+#  CustomSMPCore - homes.yml
+#  Private homes are always completely free to create, move, and use -
+#  nothing here can turn that into a paid feature. This file only
+#  controls the optional cap on how many a player can have.
+# ============================================================
+
+# 0 (the default) means unlimited homes per player. Set a positive
+# number to cap it, e.g. 10. This never costs money either way - it's
+# just a limit, not a price.
+max-homes: 0

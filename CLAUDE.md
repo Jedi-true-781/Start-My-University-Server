@@ -39,6 +39,18 @@ automated tests apply, explain what was built in plain English, update
 5. **The automatic server shop never buys armor, weapons, enchanted
    gear, or tools.** That's by design (auction house only, Phase 6), not
    an oversight to "fix."
+6. **Private homes are always free; public warps always cost exactly
+   $1,000 to create (configurable, but $1,000 is the default) and are
+   always free to visit.** Don't blur these two systems together even
+   though they share the same teleport engine underneath.
+7. **No teleport (home/warp/spawn/hub/rtp/back/clan home) may be used to
+   escape active PvP combat.** Route every teleport through the shared
+   combat-tag check in `smp.teleport` rather than re-implementing this
+   per feature.
+8. **Leaderboards must exclude AFK time from playtime rankings, and must
+   resist alt-account/repeated-kill/automated-farm manipulation.** When
+   building Phase 11, don't just sum raw event counts - that's exactly
+   the exploit the brief warns about.
 
 ## Sandbox network reality (as of Phase 1)
 
@@ -59,13 +71,25 @@ machine.
 ## Code conventions
 
 - Root package: `smp`. Sub-packages per `src/main/java/smp/*` -
-  `core` (plugin lifecycle/wiring), `economy`, `auction`,
+  `core` (plugin lifecycle/wiring), `database`, `teleport`, `homes`,
+  `warps`, `clans`, `leaderboard`, `help`, `economy`, `auction`,
   `authentication`, `lobby`, `cosmetics`, `commands`, `menus`,
-  `database`, `listeners`. Keep business logic that doesn't need the
-  Bukkit API (money math, password hashing, listing validation) in
-  plain classes with no `org.bukkit.*` imports, specifically so it stays
-  unit-testable without a real server - this is how automated tests are
-  possible at all before a live Paper jar exists to test against.
+  `listeners`. Keep business logic that doesn't need the Bukkit API
+  (money math, password hashing, listing validation, home/warp/clan
+  rules) in plain classes with no `org.bukkit.*` imports, specifically
+  so it stays unit-testable without a real server - this is how
+  automated tests are possible at all before a live Paper jar exists to
+  test against.
+- **The `smp.database`/`smp.homes`/`smp.teleport` split from Phase 3/4
+  is the template for every feature after it** (warps, clans,
+  leaderboards): a pure-JDBC repository class with no Bukkit imports, a
+  pure business-logic service class on top of it (also no Bukkit
+  imports, this is what gets unit tested), and a thin command/listener
+  layer that's the only part allowed to import `org.bukkit.*`. That
+  split is what let Phase 3/4 ship 28 real passing tests despite this
+  sandbox never having a working Paper API jar - don't skip it "to move
+  faster," since skipping it is exactly what would make the next
+  feature untestable here too.
 - `prices.yml`, `messages.yml`, `trails.yml`, `menus.yml`, `config.yml`
   are intentionally-empty placeholders until their owning phase. Don't
   pre-fill their real content early "to save time" - each gets built

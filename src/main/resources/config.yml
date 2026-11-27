@@ -23,21 +23,29 @@ messages:
 
 # --- World names ---------------------------------------------------------
 # These are the Bukkit world names CustomSMPCore will treat as each area.
-# Create/manage the actual worlds with Multiverse-Core (Phase 3).
+# /spawn and /smp go to "survival"'s spawn point; /hub and /lobby go to
+# "main-lobby"'s. Until Multiverse-Core sets these worlds up (Phase 5),
+# they can all point at the same default "world" - that's why the
+# default below is boring on purpose, not broken.
 worlds:
   auth-lobby: "auth"
-  main-lobby: "lobby"
+  main-lobby: "world"
   survival: "world"
 
 # --- Phase placeholders ---------------------------------------------------
-# The sections below are intentionally empty placeholders in Phase 1.
-# Each one is filled in during its matching phase so this file always
-# matches what the plugin can actually do right now - nothing here is a
-# feature that silently does nothing.
+# The sections below are intentionally empty placeholders until their
+# phase builds them. Each one is filled in during its matching phase so
+# this file always matches what the plugin can actually do right now -
+# nothing here is a feature that silently does nothing. See homes.yml
+# and teleportation.yml for the settings Phase 3/4 actually added.
 #
-# authentication:   added in Phase 3  (smp.authentication)
-# lobby:            added in Phase 3  (smp.lobby)
-# economy:          added in Phase 5  (smp.economy, see prices.yml)
-# auction-house:    added in Phase 6  (smp.auction)
-# cosmetics:        added in Phase 7  (smp.cosmetics, see trails.yml)
-# ranks-security:   added in Phase 8
+# authentication:   added in Phase 5  (smp.authentication)
+# lobby:            added in Phase 5  (smp.lobby)
+# economy:          added in Phase 7  (smp.economy, see prices.yml)
+# warps:            added in Phase 8  (smp.warps, see warps.yml)
+# auction-house:    added in Phase 9  (smp.auction)
+# clans:            added in Phase 10 (smp.clans, see clans.yml)
+# leaderboards:     added in Phase 11 (smp.leaderboard, see leaderboards.yml)
+# cosmetics:        added in Phase 12 (smp.cosmetics, see trails.yml)
+# help:             added in Phase 13 (smp.help, see help.yml)
+# ranks-security:   added in Phase 14

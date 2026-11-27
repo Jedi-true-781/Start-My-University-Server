@@ -57,6 +57,35 @@ error**
   public internet yet - that's a deliberate, separate step we do
   together, not a troubleshooting fix.
 
+## Homes / teleport commands (Phase 3/4)
+
+**"Database error" message, or the plugin disables itself on startup
+mentioning the database**
+- Check the server has write permission to
+  `server/plugins/CustomSMPCore/`. On a fresh install this is almost
+  always a file-permission issue, not a code bug.
+
+**`/home` says a home isn't found, but you just set it**
+- Home names aren't case-sensitive ("Base" and "base" are the same
+  home), but they are per-player - if you're testing with two accounts,
+  each needs their own `/sethome`.
+
+**Teleport countdown never seems to cancel when you move**
+- Walking in place inside a 1-block space (e.g. against a wall) might
+  not register as "moving" by block coordinates. Try moving at least
+  one full block.
+
+**Combat-tag never blocks a teleport, even right after being hit**
+- Confirm the hit actually came from another *player* (not a mob, not
+  fall damage) - only PvP damage sets the combat tag, by design.
+- Check `teleportation.yml`'s `combat-tag-seconds` isn't set to `0`
+  (that disables the check entirely).
+
+**`/rtp` keeps failing with "couldn't find a safe random location"**
+- This can happen in a very small or very flat test world. Try again a
+  few times, or increase `random-teleport.max-attempts` in
+  `teleportation.yml`.
+
 ## Something not listed here
 
 If you hit an error this file doesn't cover, paste the exact error

@@ -1,11 +1,49 @@
 # ============================================================
 #  CustomSMPCore - messages.yml
-#  Every player-facing message will live here so you can reword anything
-#  without touching Java code. THIS FILE IS A PLACEHOLDER in Phase 1 -
-#  real messages are added as each feature (auth, economy, auction house,
-#  cosmetics) is built in its own phase.
+#  Every player-facing message lives here so you can reword anything
+#  without touching Java code or recompiling - just edit the text after
+#  the colon and restart the server (or run /smpadmin reload once
+#  Phase 14 adds it). {word} placeholders get filled in by the plugin -
+#  don't remove the curly braces, but feel free to move the word or
+#  reword everything around it.
+#
+#  Sections below are added as each feature is built. Sections for
+#  features not built yet (economy, auction house, clans, warps,
+#  leaderboards, cosmetics, help) aren't here yet - adding them early
+#  with no code reading them would be misleading.
 # ============================================================
 general:
   no-permission: "&cYou don't have permission to do that."
   player-only: "&cThis command can only be used by a player."
   reload-success: "&aConfiguration reloaded."
+
+homes:
+  created: "&aHome '{home}' created. This is always free."
+  moved: "&aHome '{home}' moved to your current location."
+  invalid-name: "&cHome names can only use letters, numbers, - and _, up to 32 characters."
+  limit-reached: "&cYou've reached your maximum number of homes."
+  none-set: "&cYou have no homes yet. Use &e/sethome &cto make one - it's free."
+  specify-name: "&cYou have multiple homes - specify a name: /home <name>"
+  not-found: "&cHome '{home}' not found."
+  world-not-loaded: "&cThat home's world isn't loaded right now."
+  teleporting: "&eTeleporting home. Don't move or take damage!"
+  teleported: "&aTeleported to '{home}'."
+  in-combat: "&cYou can't teleport home while in combat."
+  unsafe: "&cThat home's location isn't safe to teleport to anymore."
+  list: "&aYour homes: &f{homes}"
+  deleted: "&aHome '{home}' deleted."
+  delete-usage: "&cUsage: /delhome <name>"
+  renamed: "&aRenamed '{old}' to '{new}'."
+  rename-usage: "&cUsage: /renamehome <old> <new>"
+  name-taken: "&cYou already have a home named '{home}'."
+  move-updated: "&aHome '{home}' updated to your current location."
+  move-usage: "&cUsage: /movehome <name>"
+
+teleport:
+  countdown: "&eTeleporting in {seconds} seconds. Don't move or take damage!"
+  teleported: "&aTeleported."
+  in-combat: "&cYou can't teleport while in combat."
+  unsafe: "&cNo safe location could be found there."
+  world-not-set: "&cThat world isn't set up yet - ask an admin to check config.yml's \"{path}\" setting."
+  no-back: "&cYou don't have a previous location to go back to."
+  no-safe-rtp: "&cCouldn't find a safe random location - try again."

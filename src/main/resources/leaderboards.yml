@@ -1,0 +1,10 @@
+# ============================================================
+#  CustomSMPCore - leaderboards.yml
+#  THIS FILE IS A PLACEHOLDER. Leaderboard tracking and GUIs are built
+#  in Phase 11, after the systems that generate the underlying stats
+#  (combat, economy, clans) exist. Nothing reads this file yet.
+# ============================================================
+
+top-entries-shown: 10
+exclude-afk-time-from-playtime: true
+periods: [weekly, monthly, all-time]

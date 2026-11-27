@@ -1,0 +1,15 @@
+# ============================================================
+#  CustomSMPCore - warps.yml
+#  THIS FILE IS A PLACEHOLDER. Public warps (cost to create, free to
+#  visit, ratings/favorites/visit tracking) are built in Phase 8, after
+#  the economy (Phase 7) exists to charge the creation fee against.
+#  Nothing reads this file yet. Warp data itself lives in the SQLite
+#  database, not here - this file is only for settings.
+# ============================================================
+
+# Cost in Coins to create a public warp with /setwarp. Visiting is
+# always free regardless of this setting.
+creation-cost: 1000.0
+
+# 0 means unlimited warps per player.
+max-warps-per-player: 0

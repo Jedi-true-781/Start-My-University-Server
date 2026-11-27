@@ -1,0 +1,10 @@
+# ============================================================
+#  CustomSMPCore - help.yml
+#  THIS FILE IS A PLACEHOLDER. The interactive help/getting-started
+#  system (/help, /start, /guide, /commands, new-player tutorial) is
+#  built in Phase 13, last, so it can document features that actually
+#  exist by then instead of describing commands that don't. Nothing
+#  reads this file yet.
+# ============================================================
+
+enabled: true

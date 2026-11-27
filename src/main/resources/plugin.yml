@@ -20,6 +20,61 @@ load: POSTWORLD
 # the economy.
 softdepend: [Vault, LuckPerms, Multiverse-Core]
 
-# No commands or permissions are registered yet - Phase 1 only proves the
-# plugin loads. Later phases will add entries here as each command/GUI is
-# built, matching the commands documented in SETUP_GUIDE.md and README.md.
+commands:
+  sethome:
+    description: Create or move a free private home at your current location
+    usage: /sethome [name]
+    permission: smp.homes
+  home:
+    description: Teleport to one of your private homes
+    usage: /home [name]
+    permission: smp.homes
+  homes:
+    description: List all of your private homes
+    usage: /homes
+    permission: smp.homes
+  delhome:
+    description: Delete one of your private homes
+    usage: /delhome <name>
+    permission: smp.homes
+  renamehome:
+    description: Rename one of your private homes
+    usage: /renamehome <old> <new>
+    permission: smp.homes
+  movehome:
+    description: Move an existing home to your current location
+    usage: /movehome <name>
+    permission: smp.homes
+  spawn:
+    description: Teleport to the survival world spawn
+    usage: /spawn
+    permission: smp.teleport.free
+  hub:
+    description: Return to the main lobby
+    usage: /hub
+    permission: smp.teleport.free
+    aliases: [lobby]
+  smp:
+    description: Return to the survival world
+    usage: /smp
+    permission: smp.teleport.free
+  back:
+    description: Return to your previous location
+    usage: /back
+    permission: smp.teleport.free
+  rtp:
+    description: Teleport to a safe random location in the survival world
+    usage: /rtp
+    permission: smp.teleport.free
+
+permissions:
+  smp.homes:
+    description: Allows using the free private homes system
+    default: true
+  smp.teleport.free:
+    description: Allows using /spawn, /hub, /lobby, /smp, /back, and /rtp (all free)
+    default: true
+
+# Commands/permissions for features not built yet (economy, auction
+# house, warps, clans, leaderboards, cosmetics, help, admin tooling) are
+# added here in their own phase, matching SETUP_GUIDE.md and README.md.

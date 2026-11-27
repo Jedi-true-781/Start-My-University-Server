@@ -176,18 +176,26 @@ Watch the console - you're looking for a line like:
 ```
 and, shortly after (from our plugin):
 ```
-[CustomSMPCore] CustomSMPCore enabled successfully. Phase 1 checkpoint: plugin pipeline works.
+[CustomSMPCore] CustomSMPCore enabled successfully. Phase 3/4 checkpoint: database + teleport engine + private homes are wired up.
 ```
-If you see that second line, **Phase 1 is genuinely done** - the whole
-Java → Maven → Paper → plugin pipeline works.
+If you see that second line, the plugin loaded and its database
+initialized successfully - continue to Step 9, then come back and do
+the Phase 3/4 checks below once you've connected.
+
+If instead you see `Disabling CustomSMPCore because the database could
+not be initialized`, something's wrong with file permissions in
+`server/plugins/CustomSMPCore/` - check the stack trace just above that
+line in the console for the actual cause.
 
 ## Step 9: Connect locally
 
 1. Open Minecraft Java Edition on the same computer.
 2. Multiplayer → Add Server.
 3. Server address: `localhost`
-4. Join. You should spawn into the default Paper world (nothing
-   custom yet - that starts in Phase 3).
+4. Join. You should spawn into the default Paper world - the
+   auth/lobby/survival worlds themselves don't exist yet (that's Phase
+   5), but the homes and teleport commands below already work in
+   whatever world you spawn into.
 
 ## Step 10: Connect from another computer on your network
 
@@ -202,6 +210,38 @@ Java → Maven → Paper → plugin pipeline works.
    to the internet until you've asked about it and we've gone through
    port forwarding / firewall rules together** - that's a real security
    decision, not a default step.
+
+## Step 11: Test Phase 3/4 (private homes + free teleport commands)
+
+This is the part that genuinely needs a real player testing it in game -
+"BUILD SUCCESS" from Step 7 doesn't prove any of this actually works in
+a live server, only playing it does.
+
+1. Run `/sethome base`. You should see "Home 'base' created. This is
+   always free."
+2. Walk a short distance away, then run `/home base`. You should see a
+   5-second countdown message, then get teleported back. Try moving
+   during the countdown - it should cancel with a message.
+3. Run `/homes` - it should list `base`.
+4. Run `/spawn`, `/hub`, and `/back` - each should work the same way
+   (countdown, cancel-on-move).
+5. Run `/rtp` a few times - you should land in different safe-looking
+   spots each time, never in water/lava/underground.
+6. **The combat-tag check needs a second player** (or a second Minecraft
+   account) - have them hit you with a sword, then immediately try
+   `/home base`. You should be blocked with "You can't teleport home
+   while in combat." for about 15 seconds.
+7. Run `/delhome base`, then `/home base` again - it should say "not
+   found."
+8. Stop the server (Ctrl+C in its console, or type `stop`), then start
+   it again. Run `/sethome base` and `/home base` again to confirm it
+   still works after a restart - homes are stored in
+   `server/plugins/CustomSMPCore/smp-data.db`.
+
+If any of these don't match what's described, that's useful - it means
+something in the Bukkit-glue code (the parts this sandbox couldn't test
+itself, see `README.md`'s "What's actually verified" section) needs a
+fix. Report back exactly what happened instead of what you expected.
 
 ## What's next
 

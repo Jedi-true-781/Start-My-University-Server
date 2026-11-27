@@ -1,0 +1,28 @@
+# ============================================================
+#  CustomSMPCore - clans.yml
+#  THIS FILE IS A PLACEHOLDER. The full clan system (bank, vault,
+#  alliances, land claims, competitive points) is built in Phase 10,
+#  after the economy (Phase 7) exists for the clan bank to hold.
+#  Nothing reads this file yet. These are the documented defaults from
+#  the project brief, ready to go once Phase 10 starts reading them.
+# ============================================================
+
+creation-cost: 0.0        # Free, per the brief.
+max-members: 20
+max-name-length: 16
+max-tag-length: 5
+friendly-fire: false
+bank-enabled: true
+vault-enabled: true
+home-free: true
+alliances-enabled: true
+leaderboards-enabled: true
+land-claiming-enabled: false   # Off by default - needs a protection plugin configured first.
+
+competitive-points:
+  rival-pvp-kill: 10
+  defeat-ender-dragon: 100
+  defeat-wither: 50
+  win-server-event: 100
+  complete-clan-challenge: 25
+  clan-pvp-death: -5
