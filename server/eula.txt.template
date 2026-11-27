@@ -1,0 +1,4 @@
+#By changing the setting below to TRUE you are indicating your agreement to our EULA (https://www.minecraft.net/en-us/eula).
+#You also agree that tacos are delicious, and salads are default.
+#This file was copied from a template by CustomSMPCore's setup instructions - Mojang did not write this comment, but the EULA link above is real and you should actually read it.
+eula=false

@@ -1,0 +1,7 @@
+# ============================================================
+#  CustomSMPCore - trails.yml
+#  THIS FILE IS A PLACEHOLDER. Cosmetic trail definitions (particle type,
+#  legacy-client fallback particle, Coin price, permission node) are
+#  added in Phase 7. Nothing reads this file yet.
+# ============================================================
+trails: {}

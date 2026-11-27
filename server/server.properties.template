@@ -1,0 +1,33 @@
+# CustomSMPCore starter server.properties
+# Copy this file to "server.properties" in this same folder, then edit
+# values to taste. Paper reads this file on every boot - most changes
+# just need a server restart.
+#
+# This is a STARTER template, not the full list Paper will eventually
+# write - Paper adds many more keys the first time it boots. Full docs:
+# https://minecraft.wiki/w/Server.properties
+
+# --- Networking -----------------------------------------------------------
+server-port=25565
+online-mode=true
+# Bedrock/Geyser players connect on a different port - set up in Phase 9.
+
+# --- World / gameplay -------------------------------------------------------
+# Paper will generate this world; CustomSMPCore's Multiverse setup (Phase 3)
+# creates the separate auth-lobby and main-lobby worlds alongside it.
+level-name=world
+gamemode=survival
+difficulty=normal
+pvp=true
+spawn-protection=16
+view-distance=10
+simulation-distance=10
+max-players=50
+motd=A friendly cross-platform SMP - Powered by CustomSMPCore
+
+# --- Whitelist / ops --------------------------------------------------------
+white-list=false
+enforce-whitelist=false
+
+# --- Performance ------------------------------------------------------------
+network-compression-threshold=256

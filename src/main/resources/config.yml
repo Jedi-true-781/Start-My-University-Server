@@ -1,0 +1,43 @@
+# ============================================================
+#  CustomSMPCore - config.yml
+#  Edit this file, then run /smpadmin reload (added in Phase 8) or
+#  restart the server to apply changes. No Java/recompiling needed.
+# ============================================================
+
+# --- Server branding ---------------------------------------------------
+server:
+  # Shown in the scoreboard, chat prefix, and welcome messages.
+  name: "My SMP Server"
+  # Primary color used in menu titles and the scoreboard header.
+  # Use Minecraft color-code letters (see https://minecraft.wiki/w/Formatting_codes).
+  primary-color: "&b"
+  motd: "&bA friendly cross-platform SMP &7- &fPowered by CustomSMPCore"
+  max-players: 50
+
+# --- Welcome messages ---------------------------------------------------
+# {player} is replaced with the player's name.
+messages:
+  first-join: "&aWelcome to the server for the very first time, {player}!"
+  join: "&a+ &7{player} &ajoined."
+  quit: "&c- &7{player} &cleft."
+
+# --- World names ---------------------------------------------------------
+# These are the Bukkit world names CustomSMPCore will treat as each area.
+# Create/manage the actual worlds with Multiverse-Core (Phase 3).
+worlds:
+  auth-lobby: "auth"
+  main-lobby: "lobby"
+  survival: "world"
+
+# --- Phase placeholders ---------------------------------------------------
+# The sections below are intentionally empty placeholders in Phase 1.
+# Each one is filled in during its matching phase so this file always
+# matches what the plugin can actually do right now - nothing here is a
+# feature that silently does nothing.
+#
+# authentication:   added in Phase 3  (smp.authentication)
+# lobby:            added in Phase 3  (smp.lobby)
+# economy:          added in Phase 5  (smp.economy, see prices.yml)
+# auction-house:    added in Phase 6  (smp.auction)
+# cosmetics:        added in Phase 7  (smp.cosmetics, see trails.yml)
+# ranks-security:   added in Phase 8

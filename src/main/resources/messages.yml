@@ -1,0 +1,11 @@
+# ============================================================
+#  CustomSMPCore - messages.yml
+#  Every player-facing message will live here so you can reword anything
+#  without touching Java code. THIS FILE IS A PLACEHOLDER in Phase 1 -
+#  real messages are added as each feature (auth, economy, auction house,
+#  cosmetics) is built in its own phase.
+# ============================================================
+general:
+  no-permission: "&cYou don't have permission to do that."
+  player-only: "&cThis command can only be used by a player."
+  reload-success: "&aConfiguration reloaded."

@@ -1,0 +1,8 @@
+# ============================================================
+#  CustomSMPCore - menus.yml
+#  THIS FILE IS A PLACEHOLDER. GUI titles, icon materials, and slot
+#  layouts for the Player Profile / Server Navigator / Economy menus
+#  (and later the shop and auction house GUIs) are added starting
+#  Phase 4. Nothing reads this file yet.
+# ============================================================
+menus: {}

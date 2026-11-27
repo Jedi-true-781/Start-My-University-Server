@@ -1,0 +1,35 @@
+# Build output
+target/
+*.class
+
+# Paper server runtime - these are large, machine-specific, or contain
+# player data that shouldn't go in git. The *.template files ARE tracked.
+server/*.jar
+server/cache/
+server/libraries/
+server/logs/
+server/world/
+server/world_nether/
+server/world_the_end/
+server/plugins/*/
+!server/plugins/.gitkeep
+server/eula.txt
+server/server.properties
+server/ops.json
+server/whitelist.json
+server/banned-players.json
+server/banned-ips.json
+server/usercache.json
+server/*.db
+server/*.db-journal
+
+# Backups are machine-specific and can be large.
+backups/*.zip
+backups/*.tar.gz
+!backups/.gitkeep
+
+# Editors / OS
+.idea/
+*.iml
+.vscode/
+.DS_Store

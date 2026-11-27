@@ -1,0 +1,15 @@
+# ============================================================
+#  CustomSMPCore - prices.yml
+#  THIS FILE IS A PLACEHOLDER. It is populated with real items and
+#  prices in Phase 5 (the economy system). Nothing reads this file yet.
+#
+#  When Phase 5 lands, each entry will look like:
+#    DIRT:
+#      price: 0.10
+#      daily-limit: 5000
+#  and only items listed here will be sellable through /sell and /shop -
+#  armor, weapons, tools, and enchanted gear are deliberately excluded
+#  from the automatic shop and must go through the auction house (Phase 6)
+#  instead.
+# ============================================================
+items: {}

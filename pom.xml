@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>smp</groupId>
+    <artifactId>CustomSMPCore</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>CustomSMPCore</name>
+    <description>Custom cross-platform SMP server core plugin (Paper/Bukkit).</description>
+
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <!-- Paper 26.x requires Java 25 at runtime - see SETUP_GUIDE.md Phase 1. -->
+        <maven.compiler.release>25</maven.compiler.release>
+
+        <!--
+          IMPORTANT - READ BEFORE BUILDING:
+          This sandbox cannot reach repo.papermc.io, so this exact version
+          string is UNVERIFIED. Before your first `mvn package` on your own
+          machine:
+            1. Open https://papermc.io/downloads/paper and find the newest
+               build number for Minecraft 26.3 (or whatever version you're
+               actually running).
+            2. Paper 26.x uses the format <mcversion>.build.<build>-<status>,
+               e.g. 26.3.1.build.23-stable - NOT the old "-R0.1-SNAPSHOT"
+               suffix used by versions before 26.1.
+            3. Replace the value below with that exact string.
+          scripts/check-paper-version.sh (Phase 1) automates step 1-2 for
+          you when you have normal internet access.
+        -->
+        <paper.version>26.3.1.build.1-stable</paper.version>
+    </properties>
+
+    <repositories>
+        <repository>
+            <id>papermc</id>
+            <url>https://repo.papermc.io/repository/maven-public/</url>
+        </repository>
+    </repositories>
+
+    <dependencies>
+        <!-- Paper server API. "provided" scope: the server supplies this
+             class at runtime, so it must NOT be bundled into our jar. -->
+        <dependency>
+            <groupId>io.papermc.paper</groupId>
+            <artifactId>paper-api</artifactId>
+            <version>${paper.version}</version>
+            <scope>provided</scope>
+        </dependency>
+
+        <!-- SQLite JDBC driver for the player/economy/auction database
+             (Phase 3+). Bundled into our jar via the shade plugin below,
+             since the bare Paper server does not ship a SQLite driver. -->
+        <dependency>
+            <groupId>org.xerial</groupId>
+            <artifactId>sqlite-jdbc</artifactId>
+            <version>3.54.1.0</version>
+        </dependency>
+
+        <!-- Vault's economy/permission API, used as a thin bridge so other
+             plugins can read our economy (Phase 5) through the standard
+             Vault interface. "provided": Vault itself supplies the
+             implementation at runtime. -->
+        <!--
+          Vault's API jar is not published to Maven Central or any repo
+          reachable from here either - see SETUP_GUIDE.md Phase 5 for how
+          to add it once you're building on your own machine.
+        -->
+
+        <!-- Real, verified-in-this-sandbox automated tests (Maven Central). -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>6.1.3</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <finalName>${project.name}</finalName>
+        <defaultGoal>clean package</defaultGoal>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <version>3.13.0</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.2</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <relocations>
+                                <relocation>
+                                    <pattern>org.sqlite</pattern>
+                                    <shadedPattern>smp.libs.sqlite</shadedPattern>
+                                </relocation>
+                            </relocations>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <version>3.3.1</version>
+                <configuration>
+                    <encoding>UTF-8</encoding>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
